@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرداخت کارت به کارت</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #9c27b0, #673ab7);
+            margin: 0;
+            padding: 0;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 30px;
+        }
+        .checkout-box {
+            background: white;
+            color: #333;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        h2 {
+            color: #673ab7;
+            margin-bottom: 20px;
+        }
+        .product-info {
+            background: #f5f0fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            color: #9c27b0;
+        }
+        .payment-instruction {
+            text-align: right;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        .back-btn {
+            background-color: #673ab7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .back-btn:hover {
+            background-color: #9c27b0;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-box">
+        <h2>پرداخت کارت به کارت</h2>
+
+        <div class="product-info" id="product-summary">
+            در حال بارگذاری...
+        </div>
+
+        <div class="payment-instruction">
+            <p>لطفاً مبلغ <strong>10,000 تومان</strong> را به شماره کارت زیر واریز کنید:</p>
+            <p><strong>شماره کارت:</strong> <span id="card-number">6219-8619-0685-4186</span></p>
+            <p><strong>نام صاحب کارت:</strong> <span id="card-holder">[کتایون راه آورد </span></p>
+            <p>پس از واریز، لطفاً <strong>عکس رسید</strong> را از طریق واتساپ برای ما ارسال کنید تا سفارش شما تأیید شود.</p>
+        </div>
+
+        <a href="https://wa.me/989125434391?text=سلام%2C%20رسید%20پرداخت%20محصول%20را%20ارسال%20می‌کنم." 
+           class="whatsapp-btn" target="_blank">
+            ارسال رسید از طریق واتساپ
+        </a>
+
+        <button class="back-btn" onclick="window.location.href='index.html'">بازگشت به فروشگاه</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id') || urlParams.get('productId'));
+
+        const products = [
+            { id: 1, title: "سیندرلا", price: "10000 تومان" },
+            { id: 2, title: "گربه های اشرافی", price: "10000 تومان" },
+            { id: 3, title: "دزینی لند", price: "10000 تومان" },
+            { id: 4, title: "سندباد", price: "10000 تومان" },
+            { id: 5, title: "گوفی", price: "10000 تومان" },
+            { id: 6, title: "پنیوکیو", price: "10000 تومان" },
+            { id: 7, title: "زیبای خفته", price: "10000 تومان" },
+            { id: 8, title: "سفیدبرفی و هفت کوتوله", price: "10000 تومان" },
+            { id: 9, title: "میکی موس", price: "10000 تومان" },
+            { id: 10, title: "میکی و مینی", price: "10000 تومان" },
+            { id: 11, title: "گوفی", price: "10000 تومان" },
+            { id: 12, title: "یوگی و دوستان", price: "10000 تومان" },
+            { id: 13, title: "دیزنی داک ", price: "10000 تومان" },
+            { id: 14, title: "مینی موس", price: "10000 تومان" },
+            { id: 15, title: "پلتو", price: "10000 تومان" },
+            { id: 16, title: "آریل", price: "10000 تومان" },
+            { id: 17, title: "بل", price: "10000 تومان" },
+            { id: 18, title: "آنا و السا", price: "10000 تومان" },
+            { id: 19, title: "موانا", price: "10000 تومان" },
+            { id: 20, title: "راپونزل", price: "10000 تومان" },
+            { id: 21, title: "وودی وود پیکر", price: "10000 تومان" },
+            { id: 22, title: "شیرشاه", price: "10000 تومان" },
+            { id: 23, title: "پیتربان و وندی", price: "10000 تومان" },
+            { id: 24, title: "پلنگ صورتی ", price: "10000 تومان" }
+        ];
+
+        const product = products.find(p => p.id === productId);
+        const summary = document.getElementById('product-summary');
+        if (product) {
+            summary.innerHTML = `محصول: <strong>${product.title}</strong><br>مبلغ: <strong>${product.price}</strong>`;
+        } else {
+            summary.innerHTML = 'محصول نامشخص';
+        }
+
+        // 🔸 جایگزینی دستی شماره کارت و نام (اختیاری)
+        // اگر خواستی، می‌تونی این خطوط رو فعال کنی و جای خالی بالا رو پاک کنی:
+        // document.getElementById('card-number').textContent = '6037-9876-5432-1098';
+        // document.getElementById('card-holder').textContent = 'سارا محمدی';
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات عکس</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8d6eb, #ebe9f0);
+            margin: 0;
+            padding: 0;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-detail {
+            background: white;
+            color: #333;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            max-width: 600px;
+            text-align: center;
+            width: 90%;
+        }
+        .product-image-large {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #673ab7;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #9c27b0;
+            margin: 15px 0;
+        }
+        .buy-btn {
+            background-color: #673ab7;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 20px;
+        }
+        .buy-btn:hover {
+            background-color: #9c27b0;
+            transform: scale(1.05);
+        }
+        .back-btn {
+            background-color: #ccc;
+            color: #333;
+            margin-top: 15px;
+        }
+        .back-btn:hover {
+            background-color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <div class="product-detail" id="product-detail">
+        <img id="product-image" class="product-image-large" src="" alt="">
+        <h2 id="product-title">در حال بارگذاری...</h2>
+        <div class="price" id="product-price">...</div>
+        <button class="buy-btn" onclick="goToCheckout()">خرید با حذف عکس</button>
+        <button class="buy-btn back-btn" onclick="window.history.back()">بازگشت به فروشگاه</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+
+        const products = [
+            { id: 1, title: "سیندرلا", price: "10000 تومان", image: "images/Cindrela.png" },
+            { id: 2, title: "گربه های اشرافی", price: "10000 تومان", image: "images/Aristocratic cats.png" },
+            { id: 3, title: "دزینی لند", price: "10000 تومان", image: "images/Deziniland.png" },
+            { id: 4, title: "سندباد", price: "10000 تومان", image: "images/Sinbad.png" },
+            { id: 5, title: "گوفی", price: "10000 تومان", image: "images/Gofi.png" },
+            { id: 6, title: "پنیوکیو", price: "10000 تومان", image: "images/Pinocchio.png"},
+            { id: 7, title: "زیبای خفته", price: "10000 تومان", image: "images/Sleeping Beauty.png" },
+            { id: 8, title: "سفیدبرفی و هفت کوتوله", price: "10000 تومان", image: "images/Snow White and the Seven Dwarfs.png"},
+            { id: 9, title: "میکی موس", price: "10000 تومان", image: "images/MikyMous1.png"},
+            { id: 10, title: "میکی و مینی", price: "10000 تومان", image: "images/Miki&Mini.png"},
+            { id: 11, title: "گوفی", price: "10000 تومان", image: "images/Gofii.png"},
+            { id: 12, title: "یوگی و دوستان", price: "10000 تومان", image: "images/Yogi and friends.png"},
+            { id: 13, title: "دیزنی داک ", price: "10000 تومان", image: "images/DaisyDuck.jpg"},
+            { id: 14, title: "مینی موس", price: "10000 تومان", image: "images/MiniMouse.jpg"},
+            { id: 15, title: "پلتو", price: "10000 تومان", image: "images/Pluto.jpg"},
+            { id: 16, title: "آریل", price: "10000 تومان", image: "images/Ariel.jpg"},
+            { id: 17, title: "بل", price: "10000 تومان", image: "images/Belle.jpeg"},
+            { id: 18, title: "آنا و السا", price: "10000 تومان", image: "images/Anna & Elsa.jpg"},
+            { id: 19, title: "موانا", price: "10000 تومان", image: "images/Moana.jpeg"},
+            { id: 20, title: "راپونزل", price: "10000 تومان", image: "images/Rapunzel.jpg"},
+            { id: 21, title:  "وودی وود پیکر", price: "10000 تومان", image: "images/Woody Woodpecker.jpg"},
+            { id: 22, title:  "شیرشاه", price: "10000 تومان", image: "images/Simba.jpg"},
+            { id: 23, title:  "پیتربان و وندی", price: "10000 تومان", image: "images/Peter_Pan_animated.jpg"},
+            { id: 24, title:   "پلنگ صورتی ", price: "10000 تومان", image: "images/Pink Panther.jpg"},
+
+        ];
+
+        const product = products.find(p => p.id === productId);
+
+        if (product) {
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('product-price').textContent = product.price;
+        } else {
+            document.getElementById('product-detail').innerHTML = '<h2>محصول یافت نشد!</h2><p>لطفاً به صفحه اصلی برگردید.</p>';
+        }
+
+        function goToCheckout() {
+            window.location.href = `checkout.html?productId=${productId}`;
+        }
+    </script>
+</body>
+</html>
